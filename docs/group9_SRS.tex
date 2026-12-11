@@ -1,0 +1,61 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{tabularx,array}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{1.5in}
+{\Huge\bfseries Software Requirements Specification\par}
+\vspace{0.5in}
+{\LARGE Student Task Manager\par}
+\vspace{0.5in}
+{\large CS3338 --- Group 9\par Jesus Manuel Gomez Vasquez\par Individual submission\par}
+\vfill
+Version 1.0 --- Snapshot 1\\ December 11, 2026
+\end{titlepage}
+\tableofcontents
+\clearpage
+\section*{Version Description}
+\addcontentsline{toc}{section}{Version Description}
+\begin{tabularx}{\textwidth}{|l|X|l|}\hline
+Version & Description & Date added \\ \hline
+1.0 & Initial proposed Snapshot 1 specification. & Dec. 11, 2026 \\ \hline
+\end{tabularx}
+\section{Introduction}
+\subsection{Purpose}
+This document defines the proposed requirements for Student Task Manager, a web application that helps students organize academic work and deadlines. It establishes the baseline for later design and testing.
+\subsection{Intended audience}
+Students, the project developer, testers, and the course instructor.
+\subsection{Overview}
+The planned application provides a personal task list with titles, optional descriptions, due dates and completion status. Snapshot 1 defines requirements only; implementation and test execution have not been verified. The initial scope is a single-user local application, not a public multi-user service.
+\section{Functional Requirements}
+\begin{tabularx}{\textwidth}{|l|X|}\hline
+ID & Requirement \\ \hline
+FR-01 & Users shall be able to create a task with a nonblank title and optional description and due date. \\ \hline
+FR-02 & Users shall be able to view saved tasks and filter by pending or completed status. \\ \hline
+FR-03 & Users shall be able to edit existing tasks. \\ \hline
+FR-04 & Users shall be able to mark tasks complete or pending. \\ \hline
+FR-05 & Users shall be able to delete tasks after confirmation. \\ \hline
+FR-06 & The application shall retain tasks after a normal restart. \\ \hline
+\end{tabularx}
+\section{External Interface Requirements}
+\subsection{User interface}
+The dashboard displays task titles, due dates and status. An add/edit form accepts task details and displays validation errors. Buttons allow completion, editing and deletion. Controls should be keyboard accessible and clearly labeled.
+\subsection{Software interfaces}
+A browser communicates with a Python Flask server using HTTP. The server uses SQLite for persistent storage. Docker Compose is planned to configure the local service and storage volume. No external API or university system integration is required.
+\section{Nonfunctional Requirements}
+The server shall validate inputs, reject blank titles and invalid dates, and use parameterized database queries. The interface shall provide readable feedback when operations fail. The initial service shall bind to the local host and persist its database in a Docker volume.
+\section{Legal and Ethical Considerations}
+\subsection{Data storage and privacy}
+Only task information necessary for the planner should be collected. No student identification numbers, passwords or academic records are required. The local database should not be committed to the public GitHub repository. The user should be able to delete tasks.
+\subsection{Consent and data protection}
+The interface should explain that task information is stored locally. No advertising, tracking or sharing with third parties is planned. Public or multi-user deployment would require authentication, access controls, encrypted transport and a separate privacy review. Test data should be fictional.
+\section{Glossary}
+\begin{tabularx}{\textwidth}{|l|X|}\hline
+Acronym & Meaning \\ \hline
+UI & User Interface \\ API & Application Programming Interface \\ DB & Database \\ CRUD & Create, Read, Update, Delete \\ HTTP & Hypertext Transfer Protocol \\ SQL & Structured Query Language \\ SRS & Software Requirements Specification \\ SDD & Software Design Document \\ \hline
+\end{tabularx}
+\end{document}

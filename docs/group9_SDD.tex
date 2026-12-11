@@ -1,0 +1,89 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{tabularx,array}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{1.5in}
+{\Huge\bfseries Software Design Document\par}
+\vspace{0.5in}
+{\LARGE Student Task Manager\par}
+\vspace{0.5in}
+{\large CS3338 --- Group 9\par Jesus Manuel Gomez Vasquez\par Individual submission\par}
+\vfill
+Version 1.0 --- Snapshot 1\\ December 11, 2026
+\end{titlepage}
+\tableofcontents
+\clearpage
+\section*{Version Description}
+\addcontentsline{toc}{section}{Version Description}
+\begin{tabularx}{\textwidth}{|l|X|l|}\hline
+Version & Description & Date added \\ \hline
+1.0 & Initial proposed Snapshot 1 specification. & Dec. 11, 2026 \\ \hline
+\end{tabularx}
+\section{Introduction}
+\subsection{Purpose}
+This document describes the proposed technical design of Student Task Manager and provides a baseline for future implementation and testing.
+\subsection{Intended audience}
+The project developer, testers, course instructor and future maintainers.
+\subsection{System overview}
+Student Task Manager is a planned single-user local web application for organizing academic tasks. It uses a browser, a Python Flask server and SQLite. This Snapshot 1 document describes a design, not a verified implementation.
+\section{System Architecture}
+\subsection{Workflow}
+\begin{center}
+\fbox{Student / browser}\\ $\updownarrow$ HTTP\\
+\fbox{Flask routes and validation}\\ $\updownarrow$ SQL\\
+\fbox{SQLite database in persistent volume}
+\end{center}
+The student submits a form in the browser. Flask validates the request, executes a parameterized SQL operation and returns an updated page or an error. The browser has no direct database access.
+\subsection{Components}
+\begin{tabularx}{\textwidth}{|l|X|}\hline
+Component & Responsibility \\ \hline
+Client & HTML, CSS and optional JavaScript for forms and task display. \\ \hline
+Server & Flask routes, validation, business rules and template rendering. \\ \hline
+Database & SQLite stores task records and completion state. \\ \hline
+Container & Docker Compose runs the local service and mounts persistent storage. \\ \hline
+\end{tabularx}
+\subsection{Proposed routes}
+\begin{tabularx}{\textwidth}{|l|X|}\hline
+Route & Responsibility \\ \hline
+GET / & List tasks and apply status filter. \\ \hline
+GET /tasks/new & Display creation form. \\ \hline
+POST /tasks & Validate and create task. \\ \hline
+GET /tasks/id/edit & Display existing task. \\ \hline
+POST /tasks/id/edit & Update task details. \\ \hline
+POST /tasks/id/status & Update completion status. \\ \hline
+POST /tasks/id/delete & Delete confirmed task. \\ \hline
+\end{tabularx}
+\section{User Interface}
+\subsection{How to use the system}
+Open the local dashboard, select Add Task, enter a title and optional details, and save. Use the task list to edit, complete or delete tasks. Filter the list to view pending or completed work. Invalid input returns a clear message without saving invalid data.
+\subsection{Database design}
+The proposed database contains a single tasks table. Each task has a unique identifier. No separate user table is needed for the local single-user scope.
+\begin{tabularx}{\textwidth}{|l|l|X|}\hline
+Field & Type & Constraint or purpose \\ \hline
+id & INTEGER & Primary key \\ \hline
+title & TEXT & Required, nonblank \\ \hline
+description & TEXT & Optional details \\ \hline
+due\_date & TEXT & Optional ISO date (YYYY-MM-DD) \\ \hline
+completed & INTEGER & 0 or 1; default 0 \\ \hline
+created\_at & TEXT & Creation timestamp \\ \hline
+\end{tabularx}
+\subsection{Deployment and access}
+The proposed Docker image uses Python 3.12 with Flask installed. Python includes the sqlite3 module. Docker Compose will map port 5000 to the local host and mount a named volume for the database. The application should use a production-capable server before any public deployment. No real student data should appear in the repository.
+\section{Glossary}
+\begin{tabularx}{\textwidth}{|l|X|}\hline
+Acronym & Meaning \\ \hline
+UI & User Interface \\ API & Application Programming Interface \\ DB & Database \\ CRUD & Create, Read, Update, Delete \\ HTTP & Hypertext Transfer Protocol \\ SQL & Structured Query Language \\ SRS & Software Requirements Specification \\ SDD & Software Design Document \\ \hline
+\end{tabularx}
+\section{References}
+\begin{itemize}
+\item Project repository: \url{https://github.com/Jesusgom28/CS3338-Final-Project}
+\item Flask documentation: \url{https://flask.palletsprojects.com/}
+\item SQLite documentation: \url{https://www.sqlite.org/docs.html}
+\item Docker Compose documentation: \url{https://docs.docker.com/compose/}
+\end{itemize}
+\end{document}
